@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوق اليمن والخليج — YemenGulfMarket.com | اشترِ وبِع بلا عمولة</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F172A',
+            'navy-light': '#1E293B',
+            emerald: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
+            },
+            amber: {
+              50: '#FFFBEB',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
+    .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-10">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 sm:gap-4 py-3">
+        <!-- Brand Logo -->
+        <button onclick="resetAndGoHome()" class="flex items-center gap-2.5 shrink-0 text-start group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-inner group-hover:scale-105 transition">
+            <i data-lucide="store" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <div class="font-black text-sm sm:text-lg leading-none tracking-tight flex items-center gap-1.5">
+              <span data-i18n="brand_name">سوق اليمن والخليج</span>
+              <span class="text-[11px] font-bold text-amber-400 hidden lg:inline">YemenGulfMarket.com</span>
+            </div>
+            <div class="text-[10px] sm:text-xs text-emerald-300 font-semibold leading-tight mt-0.5" data-i18n="tagline">وسيط موثوق — 0% عمولة حالياً</div>
+          </div>
+        </button>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-xl mx-3">
+          <div class="flex w-full bg-white rounded-xl overflow-hidden shadow-sm focus-within:ring-2 focus-within:ring-emerald-500">
+            <select id="header-category-select" onchange="setCategory(this.value)" class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-2.5 border-e border-slate-200 focus:outline-none cursor-pointer">
+              <option value="all" data-i18n="cat_all">الكل</option>
+              <option value="electronics" data-i18n="cat_electronics">إلكترونيات</option>
+              <option value="clothes" data-i18n="cat_clothes">ملابس وأزياء</option>
+              <option value="groceries" data-i18n="cat_groceries">بقالة ومواد غذائية</option>
+              <option value="wholesale" data-i18n="cat_wholesale">جملة واستيراد</option>
+              <option value="digital" data-i18n="cat_digital">منتجات رقمية</option>
+              <option value="cars" data-i18n="cat_cars">سيارات ومركبات</option>
+            </select>
+            <input id="search-desktop" type="text" oninput="handleSearch(this.value)" data-i18n-placeholder="search_placeholder" placeholder="ابحث عن جوالات، سيارات، قهوة جملة، ملابس..." class="flex-1 px-4 py-2.5 text-sm text-slate-900 focus:outline-none" />
+            <button onclick="handleSearch(document.getElementById('search-desktop').value)" class="bg-emerald-600 hover:bg-emerald-700 px-4 text-white transition flex items-center justify-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Currency Switcher -->
+          <select id="currency-select" onchange="setCurrency(this.value)" aria-label="Currency" class="bg-navy-light hover:bg-slate-700 text-amber-400 text-xs font-bold px-2 py-2 rounded-lg border border-slate-700 focus:outline-none cursor-pointer">
+            <option value="YER">ر.ي (YER)</option>
+            <option value="SAR">ر.س (SAR)</option>
+            <option value="USD">$ (USD)</option>
+          </select>
+
+          <!-- Language Toggle -->
+          <button onclick="toggleLanguage()" class="bg-navy-light hover:bg-slate-700 text-white text-xs font-bold px-2.5 py-2 rounded-lg border border-slate-700 transition flex items-center gap-1">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span id="lang-label">EN</span>
+          </button>
+
+          <!-- Account Switcher (Desktop) -->
+          <button onclick="openAccountModal()" class="hidden sm:flex items-center gap-1.5 bg-navy-light hover:bg-slate-700 text-white text-xs font-bold px-3 py-2 rounded-lg border border-slate-700 transition max-w-[140px]">
+            <i data-lucide="user-circle" class="w-4 h-4 text-amber-400 shrink-0"></i>
+            <span id="header-account-label" class="truncate" data-i18n="nav_account">حسابي</span>
+          </button>
+
+          <!-- Seller Dashboard (Desktop) -->
+          <button onclick="openDashboardModal('listings')" class="hidden sm:flex items-center gap-1.5 bg-navy-light hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-lg border border-slate-700 transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400"></i>
+            <span data-i18n="nav_dashboard">لوحة البائع</span>
+          </button>
+
+          <!-- Sell Now (Desktop) -->
+          <button onclick="openSellModal()" class="hidden sm:flex items-center gap-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span data-i18n="btn_sell">أضف إعلان / بيع الآن</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button onclick="openCart()" class="relative bg-emerald-600 hover:bg-emerald-500 px-2.5 sm:px-3 py-2 rounded-xl transition flex items-center gap-1.5 shadow">
+            <i data-lucide="shopping-cart" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
+            <span class="hidden lg:inline text-xs font-bold" data-i18n="nav_cart">السلة</span>
+            <span id="cart-badge" class="absolute -top-1.5 -end-1.5 bg-amber-500 text-navy text-[10px] font-black min-w-[19px] h-[19px] px-1 rounded-full flex items-center justify-center shadow">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar (Mobile) -->
+      <div class="md:hidden pb-3">
+        <div class="flex w-full bg-white rounded-xl overflow-hidden shadow-sm">
+          <input id="search-mobile" type="text" oninput="handleSearch(this.value)" data-i18n-placeholder="search_placeholder" placeholder="ابحث عن جوالات، سيارات، قهوة جملة، ملابس..." class="flex-1 px-3.5 py-2 text-sm text-slate-900 focus:outline-none" />
+          <button onclick="handleSearch(document.getElementById('search-mobile').value)" class="bg-emerald-600 px-3.5 text-white flex items-center justify-center">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+
+    <!-- Zero-Fee Mediator & Currency Info Strip -->
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 mb-4 text-[11px] sm:text-xs text-emerald-900">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-bold">
+        <span class="inline-flex items-center gap-1 bg-emerald-600 text-white px-2.5 py-0.5 rounded-full text-[11px]">
+          <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+          <span data-i18n="zero_fee_badge">وسيط موثوق — 0% عمولة حالياً</span>
+        </span>
+        <span class="inline-flex items-center gap-1 text-emerald-800">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span data-i18n="rate_note">سعر الصرف التقريبي: 1 دولار = 3.75 ر.س = 530 ر.ي</span>
+        </span>
+      </div>
+      <div class="font-bold text-emerald-700" id="active-currency-pill"></div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-navy via-slate-800 to-emerald-900 text-white p-5 sm:p-8 mb-5 shadow-md">
+      <div class="relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1 rounded-full text-xs font-bold text-amber-300 mb-3">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span data-i18n="hero_badge">سوق اليمن والخليج — YemenGulfMarket.com</span>
+        </div>
+        <h1 class="text-xl sm:text-3xl font-black leading-snug mb-2" data-i18n="hero_title">
+          اشترِ وبِع مباشرة بين اليمن والخليج — بدون عمولة وسيط
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-200 mb-5 leading-relaxed" data-i18n="hero_subtitle">
+          منصة متعددة البائعين تدعم الدفع عبر جيب، ون كاش، الكريمي، مدى، والدفع عند الاستلام — مباشرة لحساب كل بائع وبأمان تام.
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="openSellModal()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span data-i18n="btn_sell_cta">أضف إعلانك مجاناً</span>
+          </button>
+          <button onclick="openDashboardModal('payments')" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl transition flex items-center gap-1.5">
+            <i data-lucide="wallet" class="w-4 h-4 text-emerald-300"></i>
+            <span data-i18n="btn_setup_pay">إعدادات الدفع للبائع</span>
+          </button>
+          <button onclick="openDashboardModal('mediator')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 text-slate-100 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+            <i data-lucide="eye" class="w-4 h-4 text-amber-300"></i>
+            <span data-i18n="btn_mediator_view">نظرة الوسيط</span>
+          </button>
+        </div>
+      </div>
+      <div class="hidden lg:flex absolute end-10 top-1/2 -translate-y-1/2 opacity-10 pointer-events-none">
+        <i data-lucide="globe-2" class="w-48 h-48 text-white"></i>
+      </div>
+    </section>
+
+    <!-- Horizontal Category Quick-Nav -->
+    <section class="mb-4">
+      <div id="category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- Filter & Sort Bar -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 mb-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 flex-1">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-500 hidden sm:inline" data-i18n="lbl_filter_cond">الحالة:</span>
+          <select id="filter-condition" onchange="setCondition(this.value)" class="bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+            <option value="all" data-i18n="cond_all">الكل</option>
+            <option value="new" data-i18n="cond_new">جديد</option>
+            <option value="used" data-i18n="cond_used">مستعمل</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-500 hidden sm:inline" data-i18n="lbl_filter_city">المدينة:</span>
+          <select id="filter-city" onchange="setCity(this.value)" class="bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+            <option value="all" data-i18n="city_all">كل المدن</option>
+            <option value="صنعاء">صنعاء</option>
+            <option value="عدن">عدن</option>
+            <option value="تعز">تعز</option>
+            <option value="الحديدة">الحديدة</option>
+            <option value="إب">إب</option>
+            <option value="الرياض">الرياض</option>
+            <option value="جدة">جدة</option>
+            <option value="مكة">مكة</option>
+            <option value="أونلاين">أونلاين</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-500 hidden sm:inline" data-i18n="lbl_sort">ترتيب:</span>
+          <select id="filter-sort" onchange="setSort(this.value)" class="bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+            <option value="newest" data-i18n="sort_newest">الأحدث</option>
+            <option value="price_asc" data-i18n="sort_price_asc">السعر: من الأقل للأعلى</option>
+            <option value="price_desc" data-i18n="sort_price_desc">السعر: من الأعلى للأقل</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-bold text-slate-600">
+        <span id="results-count" class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">0</span>
+        <span data-i18n="listings_count_label">إعلان متاح</span>
+      </div>
+    </section>
+
+    <!-- Listings Grid -->
+    <section id="listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+        <i data-lucide="search-x" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-bold text-navy mb-1" data-i18n="empty_title">لا توجد إعلانات مطابقة</h3>
+      <p class="text-sm text-slate-500 mb-4" data-i18n="empty_desc">جرب تغيير الفلاتر أو مسح كلمة البحث.</p>
+      <button onclick="resetFilters()" class="bg-navy hover:bg-navy-light text-white text-xs font-bold px-5 py-2.5 rounded-xl transition" data-i18n="btn_reset">إعادة ضبط الفلاتر</button>
+    </div>
+  </main>
+
+  <!-- ===================== MOBILE BOTTOM NAV (5 Items) ===================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-2px_12px_rgba(0,0,0,0.08)]">
+    <div class="grid grid-cols-5 h-16">
+      <button onclick="resetAndGoHome()" class="flex flex-col items-center justify-center gap-0.5 text-emerald-700 font-bold">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px]" data-i18n="nav_home">الرئيسية</span>
+      </button>
+      <button onclick="openSellModal()" class="flex flex-col items-center justify-center gap-0.5 text-amber-600 font-bold">
+        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+        <span class="text-[10px]" data-i18n="nav_sell">أضف إعلان</span>
+      </button>
+      <button onclick="openCart()" class="relative flex flex-col items-center justify-center gap-0.5 text-slate-600 font-semibold">
+        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+        <span class="text-[10px]" data-i18n="nav_cart">السلة</span>
+        <span id="mob-cart-badge" class="absolute top-1.5 end-2.5 bg-emerald-600 text-white text-[9px] font-black min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+      </button>
+      <button onclick="openDashboardModal('listings')" class="flex flex-col items-center justify-center gap-0.5 text-slate-600 font-semibold">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span class="text-[10px]" data-i18n="nav_dashboard_short">اللوحة</span>
+      </button>
+      <button onclick="openAccountModal()" class="flex flex-col items-center justify-center gap-0.5 text-slate-600 font-semibold">
+        <i data-lucide="user-circle" class="w-5 h-5"></i>
+        <span class="text-[10px]" data-i18n="nav_account">حسابي</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== SLIDE-OVER CART DRAWER ===================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-slate-900/60 backdrop-blur-sm animate-fade" onclick="if(event.target===this) closeCart()">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl animate-slide-up">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-400"></i>
+          <h3 id="cart-drawer-title" class="font-bold text-base sm:text-lg" data-i18n="cart_title">سلة التسوق</h3>
+        </div>
+        <button onclick="closeCart()" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="cart-drawer-body" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+      <div id="cart-drawer-footer" class="border-t border-slate-200 p-4 bg-slate-50"></div>
+    </div>
+  </div>
+
+  <!-- ===================== ITEM DETAIL MODAL ===================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm animate-fade" onclick="if(event.target===this) closeDetailModal()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto animate-slide-up">
+      <div id="detail-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================== POST LISTING MODAL ===================== -->
+  <div id="sell-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm animate-fade" onclick="if(event.target===this) closeSellModal()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto animate-slide-up">
+      <div class="sticky top-0 bg-navy text-white px-5 py-4 flex items-center justify-between rounded-t-2xl z-10">
+        <div class="flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-amber-400"></i>
+          <h3 class="font-bold text-base sm:text-lg" data-i18n="sell_modal_title">أضف إعلان / بيع الآن</h3>
+        </div>
+        <button onclick="closeSellModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="sell-form" onsubmit="submitNewListing(event)" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_title">عنوان الإعلان *</label>
+          <input required id="sell-title" type="text" placeholder="مثال: آيفون 15 برو ماكس 256 جيجا جديد" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_category">القسم *</label>
+            <select required id="sell-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="electronics">إلكترونيات</option>
+              <option value="clothes">ملابس وأزياء</option>
+              <option value="groceries">بقالة ومواد غذائية</option>
+              <option value="wholesale">جملة واستيراد</option>
+              <option value="digital">منتجات رقمية</option>
+              <option value="cars">سيارات ومركبات</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_condition">الحالة *</label>
+            <select required id="sell-condition" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="new">جديد</option>
+              <option value="used">مستعمل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_price">السعر *</label>
+            <input required id="sell-price" type="number" step="0.01" min="1" placeholder="50000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_currency">العملة</label>
+            <select id="sell-currency" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="YER">ريال يمني (YER)</option>
+              <option value="SAR">ريال سعودي (SAR)</option>
+              <option value="USD">دولار أمريكي (USD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_city">المدينة *</label>
+            <select required id="sell-city" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="صنعاء">صنعاء</option>
+              <option value="عدن">عدن</option>
+              <option value="تعز">تعز</option>
+              <option value="الحديدة">الحديدة</option>
+              <option value="إب">إب</option>
+              <option value="الرياض">الرياض</option>
+              <option value="جدة">جدة</option>
+              <option value="مكة">مكة</option>
+              <option value="أونلاين">أونلاين</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_seller_name">اسم البائع / المتجر *</label>
+            <input required id="sell-seller" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_phone">رقم واتساب / الهاتف *</label>
+          <input required id="sell-phone" type="tel" dir="ltr" placeholder="967770000000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <!-- Direct Image Upload Dropzone -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_image">صورة المنتج (اختياري — من جهازك أو الكاميرا)</label>
+          <input id="sell-image-file" type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(event)" />
+          <div id="image-dropzone"
+               onclick="document.getElementById('sell-image-file').click()"
+               ondragover="event.preventDefault(); this.classList.add('border-emerald-500','bg-emerald-50')"
+               ondragleave="this.classList.remove('border-emerald-500','bg-emerald-50')"
+               ondrop="handleImageDrop(event)"
+               class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-xl p-4 text-center cursor-pointer transition bg-slate-50">
+            <div id="image-upload-placeholder" class="flex flex-col items-center gap-1.5 text-slate-500">
+              <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="camera" class="w-5 h-5"></i>
+              </div>
+              <div class="text-xs font-bold text-slate-700" data-i18n="upload_click">انقر لاختيار صورة أو اسحبها هنا</div>
+              <div class="text-[11px] text-slate-400" data-i18n="upload_hint">PNG, JPG, WEBP — يتم ضغط الصورة تلقائياً</div>
+            </div>
+            <div id="image-preview-wrap" class="hidden relative">
+              <img id="image-preview" src="" alt="Preview" class="max-h-44 mx-auto rounded-lg object-contain border border-slate-200 bg-white" />
+              <div class="mt-2.5 flex items-center justify-center gap-2">
+                <button type="button" onclick="event.stopPropagation(); document.getElementById('sell-image-file').click()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold px-3 py-1 rounded-lg transition">
+                  <span data-i18n="btn_change_img">تغيير الصورة</span>
+                </button>
+                <button type="button" onclick="event.stopPropagation(); clearSelectedImage()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold px-3 py-1 rounded-lg transition">
+                  <span data-i18n="btn_remove_img">حذف</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_desc">الوصف والتفاصيل *</label>
+          <textarea required id="sell-desc" rows="3" placeholder="اكتب المواصفات، الحالة، الكمية المتاحة، أو تفاصيل التوصيل..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closeSellModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl text-sm transition" data-i18n="btn_cancel">إلغاء</button>
+          <button type="submit" class="flex-[2] bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow transition flex items-center justify-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span data-i18n="btn_publish">نشر الإعلان الآن</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== SELLER DASHBOARD & MEDIATOR MODAL ===================== -->
+  <div id="dashboard-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm animate-fade" onclick="if(event.target===this) closeDashboardModal()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col animate-slide-up overflow-hidden">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="font-bold text-base sm:text-lg" data-i18n="dash_title">لوحة البائع وإدارة المتجر</h3>
+        </div>
+        <button onclick="closeDashboardModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <!-- Tabs -->
+      <div id="dashboard-tabs" class="bg-slate-100 border-b border-slate-200 px-3 pt-2 flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
+      <div id="dashboard-content" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ===================== ACCOUNT SWITCHER / REGISTER MODAL ===================== -->
+  <div id="account-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm animate-fade" onclick="if(event.target===this) closeAccountModal()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto animate-slide-up">
+      <div class="sticky top-0 bg-navy text-white px-5 py-4 flex items-center justify-between rounded-t-2xl z-10">
+        <div class="flex items-center gap-2">
+          <i data-lucide="users" class="w-5 h-5 text-amber-400"></i>
+          <h3 class="font-bold text-base sm:text-lg" data-i18n="account_modal_title">حسابات البائعين والمشترين</h3>
+        </div>
+        <button onclick="closeAccountModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="account-modal-content" class="p-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ===================== SELLER STOREFRONT MODAL ===================== -->
+  <div id="storefront-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm animate-fade" onclick="if(event.target===this) closeStorefrontModal()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
+      <div id="storefront-content" class="flex-1 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================== IN-APP MESSAGE MODAL ===================== -->
+  <div id="message-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm animate-fade" onclick="if(event.target===this) closeMessageModal()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden animate-slide-up">
+      <div class="bg-navy text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="messages-square" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+          <h3 class="font-bold text-sm sm:text-base truncate" id="message-modal-title">مراسلة البائع</h3>
+        </div>
+        <button onclick="closeMessageModal()" class="p-1 rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="message-thread-body" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-slate-50 min-h-[200px] max-h-[340px]"></div>
+      <form onsubmit="sendMessage(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+        <input id="message-input" required type="text" placeholder="اكتب رسالتك..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1 shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="hidden fixed top-20 start-1/2 -translate-x-1/2 z-[60] bg-navy text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2 text-xs sm:text-sm font-bold animate-slide-up">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="mt-12 bg-navy text-slate-400 py-8 border-t border-slate-800 hidden md:block">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-black text-white text-base">سوق اليمن والخليج — <span class="text-emerald-400">YemenGulfMarket.com</span></span>
+        <span>|</span>
+        <span data-i18n="footer_rights">© 2026 جميع الحقوق محفوظة — وسيط موثوق 0% عمولة.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openSellModal()" class="hover:text-white transition" data-i18n="btn_sell">أضف إعلان / بيع الآن</button>
+        <button onclick="openDashboardModal('payments')" class="hover:text-white transition" data-i18n="tab_payments">إعدادات الدفع</button>
+        <button onclick="openDashboardModal('mediator')" class="hover:text-white transition" data-i18n="tab_mediator">نظرة الوسيط</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    // Exchange Rates (Base: 1 USD)
+    const RATES = {
+      USD: { rate: 1, symbol: '$', labelAr: 'دولار', labelEn: 'USD' },
+      SAR: { rate: 3.75, symbol: 'ر.س', labelAr: 'ر.س', labelEn: 'SAR' },
+      YER: { rate: 530, symbol: 'ر.ي', labelAr: 'ر.ي', labelEn: 'YER' },
+    };
+
+    const PAYMENT_META = {
+      jaib:    { labelAr: 'جيب (Jaib)', labelEn: 'Jaib Wallet', icon: 'wallet', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
+      onecash: { labelAr: 'ون كاش (OneCash)', labelEn: 'OneCash', icon: 'smartphone-nfc', badge: 'bg-purple-50 text-purple-700 border-purple-200' },
+      kuraimi: { labelAr: 'الكريمي (Al-Kuraimi)', labelEn: 'Al-Kuraimi Bank', icon: 'landmark', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      mada:    { labelAr: 'مدى (Mada)', labelEn: 'Mada (KSA)', icon: 'credit-card', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+      cod:     { labelAr: 'الدفع عند الاستلام', labelEn: 'Cash on Delivery', icon: 'banknote', badge: 'bg-slate-100 text-slate-700 border-slate-200' },
+    };
+
+    const I18N = {
+      ar: {
+        brand_name: 'سوق اليمن والخليج',
+        tagline: 'وسيط موثوق — 0% عمولة حالياً',
+        zero_fee_badge: 'وسيط موثوق — 0% عمولة حالياً',
+        search_placeholder: 'ابحث عن جوالات، سيارات، قهوة جملة، ملابس...',
+        nav_home: 'الرئيسية',
+        nav_sell: 'أضف إعلان',
+        nav_cart: 'السلة',
+        nav_dashboard: 'لوحة البائع',
+        nav_dashboard_short: 'اللوحة',
+        nav_account: 'حسابي',
+        account_modal_title: 'حسابات البائعين والمشترين',
+        btn_sell: 'أضف إعلان / بيع الآن',
+        btn_sell_cta: 'أضف إعلانك مجاناً',
+        btn_setup_pay: 'إعدادات الدفع للبائع',
+        btn_mediator_view: 'نظرة الوسيط',
+        rate_note: 'سعر الصرف التقريبي: 1 دولار = 3.75 ر.س = 530 ر.ي',
+        hero_badge: 'سوق اليمن والخليج — YemenGulfMarket.com',
+        hero_title: 'اشترِ وبِع مباشرة بين اليمن والخليج — بدون عمولة وسيط',
+        hero_subtitle: 'منصة متعددة البائعين تدعم الدفع عبر جيب، ون كاش، الكريمي، مدى، والدفع عند الاستلام — مباشرة لحساب كل بائع وبأمان تام.',
+        cat_all: 'الكل',
+        cat_electronics: 'إلكترونيات',
+        cat_clothes: 'ملابس وأزياء',
+        cat_groceries: 'بقالة ومواد غذائية',
+        cat_wholesale: 'جملة واستيراد',
+        cat_digital: 'منتجات رقمية',
+        cat_cars: 'سيارات ومركبات',
+        lbl_filter_cond: 'الحالة:',
+        lbl_filter_city: 'المدينة:',
+        lbl_sort: 'ترتيب:',
+        cond_all: 'الكل',
+        cond_new: 'جديد',
+        cond_used: 'مستعمل',
+        city_all: 'كل المدن',
+        sort_newest: 'الأحدث',
+        sort_price_asc: 'السعر: من الأقل للأعلى',
+        sort_price_desc: 'السعر: من الأعلى للأقل',
+        listings_count_label: 'إعلان متاح',
+        view_details: 'التفاصيل',
+        add_to_cart: 'أضف للسلة',
+        order_whatsapp: 'واتساب',
+        empty_title: 'لا توجد إعلانات مطابقة',
+        empty_desc: 'جرب تغيير الفلاتر أو مسح كلمة البحث.',
+        btn_reset: 'إعادة ضبط الفلاتر',
+        sell_modal_title: 'أضف إعلان / بيع الآن',
+        lbl_title: 'عنوان الإعلان *',
+        lbl_category: 'القسم *',
+        lbl_condition: 'الحالة *',
+        lbl_price: 'السعر *',
+        lbl_currency: 'العملة',
+        lbl_city: 'المدينة *',
+        lbl_seller_name: 'اسم البائع / المتجر *',
+        lbl_phone: 'رقم واتساب / الهاتف *',
+        lbl_image: 'صورة المنتج (اختياري — من جهازك أو الكاميرا)',
+        upload_click: 'انقر لاختيار صورة أو اسحبها هنا',
+        upload_hint: 'PNG, JPG, WEBP — يتم ضغط الصورة تلقائياً',
+        btn_change_img: 'تغيير الصورة',
+        btn_remove_img: 'حذف',
+        btn_message_seller: 'مراسلة البائع',
+        lbl_desc: 'الوصف والتفاصيل *',
+        btn_cancel: 'إلغاء',
+        btn_publish: 'نشر الإعلان الآن',
+        dash_title: 'لوحة البائع وإدارة المتجر',
+        tab_listings: 'إعلاناتي',
+        tab_orders: 'الطلبات الواردة',
+        tab_payments: 'إعدادات الدفع',
+        tab_messages: 'الرسائل',
+        tab_mediator: 'نظرة الوسيط (Admin)',
+        cart_title: 'سلة التسوق',
+        checkout_title: 'إتمام الطلب (مقسم حسب البائع)',
+        cart_empty: 'سلة التسوق فارغة حالياً.',
+        subtotal: 'المجموع الفرعي',
+        btn_checkout: 'متابعة لإتمام الطلب',
+        btn_place_order: 'تأكيد الطلب (0% عمولة)',
+        btn_back_market: 'العودة للسوق',
+        lbl_cust_name: 'الاسم الكامل *',
+        lbl_cust_phone: 'رقم الهاتف / واتساب *',
+        lbl_cust_address: 'المدينة وعنوان التوصيل *',
+        footer_rights: '© 2026 جميع الحقوق محفوظة — وسيط موثوق 0% عمولة.',
+      },
+      en: {
+        brand_name: 'YemenGulfMarket',
+        tagline: 'Trusted Mediator — 0% Commission',
+        zero_fee_badge: 'Trusted Mediator — 0% Fee',
+        search_placeholder: 'Search phones, cars, wholesale coffee, clothes...',
+        nav_home: 'Home',
+        nav_sell: 'Sell',
+        nav_cart: 'Cart',
+        nav_dashboard: 'Dashboard',
+        nav_dashboard_short: 'Dashboard',
+        nav_account: 'Account',
+        account_modal_title: 'Seller & Buyer Accounts',
+        btn_sell: 'Sell Now',
+        btn_sell_cta: 'Post Free Listing',
+        btn_setup_pay: 'Payment Settings',
+        btn_mediator_view: 'Mediator View',
+        rate_note: 'Approx. Rate: 1 USD = 3.75 SAR = 530 YER',
+        hero_badge: 'YemenGulfMarket.com — Multi-Vendor',
+        hero_title: 'Buy & Sell Directly Across Yemen & the Gulf — 0% Commission',
+        hero_subtitle: 'Multi-vendor marketplace supporting Jaib, OneCash, Al-Kuraimi, Mada, and Cash on Delivery directly to each seller.',
+        cat_all: 'All',
+        cat_electronics: 'Electronics',
+        cat_clothes: 'Clothes & Fashion',
+        cat_groceries: 'Groceries & Food',
+        cat_wholesale: 'Wholesale / Import',
+        cat_digital: 'Digital Products',
+        cat_cars: 'Cars & Vehicles',
+        lbl_filter_cond: 'Condition:',
+        lbl_filter_city: 'City:',
+        lbl_sort: 'Sort:',
+        cond_all: 'All',
+        cond_new: 'New',
+        cond_used: 'Used',
+        city_all: 'All Cities',
+        sort_newest: 'Newest',
+        sort_price_asc: 'Price: Low to High',
+        sort_price_desc: 'Price: High to Low',
+        listings_count_label: 'listings available',
+        view_details: 'Details',
+        add_to_cart: 'Add to Cart',
+        order_whatsapp: 'WhatsApp',
+        empty_title: 'No matching listings',
+        empty_desc: 'Try adjusting your filters or clearing the search.',
+        btn_reset: 'Reset Filters',
+        sell_modal_title: 'Post a New Listing',
+        lbl_title: 'Item Title *',
+        lbl_category: 'Category *',
+        lbl_condition: 'Condition *',
+        lbl_price: 'Price *',
+        lbl_currency: 'Currency',
+        lbl_city: 'City *',
+        lbl_seller_name: 'Seller / Store Name *',
+        lbl_phone: 'WhatsApp / Phone *',
+        lbl_image: 'Product Image (Optional — Device or Camera)',
+        upload_click: 'Click to upload or drag image here',
+        upload_hint: 'PNG, JPG, WEBP — Auto compressed',
+        btn_change_img: 'Change',
+        btn_remove_img: 'Remove',
+        btn_message_seller: 'Message Seller',
+        lbl_desc: 'Description *',
+        btn_cancel: 'Cancel',
+        btn_publish: 'Publish Listing',
+        dash_title: 'Seller Dashboard & Store Admin',
+        tab_listings: 'My Listings',
+        tab_orders: 'Incoming Orders',
+        tab_payments: 'Payment Settings',
+        tab_messages: 'Messages',
+        tab_mediator: 'Mediator View',
+        cart_title: 'Shopping Cart',
+        checkout_title: 'Checkout (Grouped by Seller)',
+        cart_empty: 'Your cart is currently empty.',
+        subtotal: 'Subtotal',
+        btn_checkout: 'Proceed to Checkout',
+        btn_place_order: 'Confirm Order (0% Fee)',
+        btn_back_market: 'Back to Market',
+        lbl_cust_name: 'Full Name *',
+        lbl_cust_phone: 'Phone / WhatsApp *',
+        lbl_cust_address: 'City & Delivery Address *',
+        footer_rights: '© 2026 YemenGulfMarket.com — 0% Commission Mediator.',
+      },
+    };
+
+    const CATEGORIES = [
+      { id: 'all', icon: 'layout-grid', labelKey: 'cat_all', color: 'from-slate-700 to-slate-900' },
+      { id: 'electronics', icon: 'smartphone', labelKey: 'cat_electronics', color: 'from-blue-600 to-indigo-800' },
+      { id: 'clothes', icon: 'shirt', labelKey: 'cat_clothes', color: 'from-purple-600 to-fuchsia-800' },
+      { id: 'groceries', icon: 'shopping-basket', labelKey: 'cat_groceries', color: 'from-emerald-600 to-teal-800' },
+      { id: 'wholesale', icon: 'boxes', labelKey: 'cat_wholesale', color: 'from-amber-600 to-orange-800' },
+      { id: 'digital', icon: 'code-2', labelKey: 'cat_digital', color: 'from-cyan-600 to-sky-800' },
+      { id: 'cars', icon: 'car', labelKey: 'cat_cars', color: 'from-rose-600 to-red-800' },
+    ];
+
+    const DEFAULT_SELLERS = [
+      {
+        id: 's-1',
+        role: 'seller',
+        storeName: 'متجر الأمانة للإلكترونيات',
+        ownerName: 'أحمد الحميري',
+        city: 'صنعاء',
+        phone: '967771234567',
+        rating: 4.9,
+        paymentMethods: {
+          jaib: { enabled: true, details: 'محفظة جيب: 771234567 — أحمد الحميري' },
+          onecash: { enabled: true, details: 'ون كاش: 771234567 (رمز التاجر 4401)' },
+          kuraimi: { enabled: true, details: 'حساب الكريمي ر.ي: 3001234567 — باسم متجر الأمانة' },
+          mada: { enabled: false, details: '' },
+          cod: { enabled: true, details: 'متاح الدفع عند الاستلام داخل أمانة العاصمة صنعاء' },
+        },
+      },
+      {
+        id: 's-2',
+        role: 'seller',
+        storeName: 'معرض الخليج للسيارات',
+        ownerName: 'خالد العتيبي',
+        city: 'عدن',
+        phone: '967735554433',
+        rating: 4.8,
+        paymentMethods: {
+          jaib: { enabled: false, details: '' },
+          onecash: { enabled: true, details: 'ون كاش للعربون: 735554433' },
+          kuraimi: { enabled: true, details: 'الكريمي دولار/ريال: 3009876543 — معرض الخليج' },
+          mada: { enabled: true, details: 'دفع مدى متاح في فرع الرياض أو عبر رابط الفاتورة' },
+          cod: { enabled: true, details: 'تسليم واستلام نقدي بعد الفحص والمعاينة' },
+        },
+      },
+      {
+        id: 's-3',
+        role: 'seller',
+        storeName: 'أزياء اليمن والخليج',
+        ownerName: 'سارة اليماني',
+        city: 'الرياض',
+        phone: '966501112233',
+        rating: 4.9,
+        paymentMethods: {
+          jaib: { enabled: false, details: '' },
+          onecash: { enabled: false, details: '' },
+          kuraimi: { enabled: true, details: 'تحويل الكريمي أو الراجحي عند الطلب' },
+          mada: { enabled: true, details: 'مدى متاح — يتم إرسال رابط الدفع الآمن عبر واتساب' },
+          cod: { enabled: true, details: 'الدفع عند الاستلام داخل الرياض وجدة' },
+        },
+      },
+      {
+        id: 's-4',
+        role: 'seller',
+        storeName: 'تموينات الخير والجملة',
+        ownerName: 'محمد الشرعبي',
+        city: 'تعز',
+        phone: '967772223344',
+        rating: 4.7,
+        paymentMethods: {
+          jaib: { enabled: true, details: 'جيب: 772223344 — محمد الشرعبي' },
+          onecash: { enabled: false, details: '' },
+          kuraimi: { enabled: true, details: 'حساب الكريمي: 3004455667' },
+          mada: { enabled: false, details: '' },
+          cod: { enabled: true, details: 'متاح التوصيل والدفع عند الاستلام في تعز والحديدة' },
+        },
+      },
+    ];
+
+    const DEFAULT_LISTINGS = [
+      {
+        id: 'ygm-1',
+        title: 'آيفون 15 برو ماكس 256 جيجا — تيتانيوم طبيعي',
+        category: 'electronics',
+        condition: 'new',
+        priceUSD: 1120,
+        city: 'صنعاء',
+        sellerId: 's-1',
+        seller: 'متجر الأمانة للإلكترونيات',
+        phone: '967771234567',
+        description: 'جديد بكرتون الوكالة لم يُفتح، شريحتين (فعلية + eSIM)، ضمان سنة كاملة. توصيل سريع داخل صنعاء وإرسال لجميع المحافظات.',
+        image: '',
+        createdAt: 1735000800,
+      },
+      {
+        id: 'ygm-2',
+        title: 'تويوتا لاندكروزر GXR 2022 — فل كامل V6 توين تيربو',
+        category: 'cars',
+        condition: 'used',
+        priceUSD: 58500,
+        city: 'عدن',
+        sellerId: 's-2',
+        seller: 'معرض الخليج للسيارات',
+        phone: '967735554433',
+        description: 'بحالة الوكالة، ممشى 38 ألف كم، لون أبيض لؤلؤي، داخلية جلد بيج، فتحة سقف، صيانة وكالة منتظمة، متاح التصدير لليمن.',
+        image: '',
+        createdAt: 1735000700,
+      },
+      {
+        id: 'ygm-3',
+        title: 'بن يمني خولاني درجة أولى — جملة (كيس 25 كجم)',
+        category: 'wholesale',
+        condition: 'new',
+        priceUSD: 280,
+        city: 'تعز',
+        sellerId: 's-4',
+        seller: 'تموينات الخير والجملة',
+        phone: '967772223344',
+        description: 'بن خولاني أصلي محصول الموسم، متاح للشراء بالجملة للمقاهي والمحلات والمستوردين داخل اليمن والخليج مع شحن مبرد.',
+        image: '',
+        createdAt: 1735000600,
+      },
+      {
+        id: 'ygm-4',
+        title: 'ألواح طاقة شمسية 550 واط مونو (كمية جملة 10 ألواح)',
+        category: 'wholesale',
+        condition: 'new',
+        priceUSD: 980,
+        city: 'الحديدة',
+        sellerId: 's-4',
+        seller: 'تموينات الخير والجملة',
+        phone: '967772223344',
+        description: 'ألواح شمسية استيراد مباشر، كفاءة عالية مناسبة للمزارع والمنازل والمشاريع التجارية. ضمان أداء 25 سنة.',
+        image: '',
+        createdAt: 1735000500,
+      },
+      {
+        id: 'ygm-5',
+        title: 'أرز بسمتي هندي حبة طويلة — كيس 40 كجم',
+        category: 'groceries',
+        condition: 'new',
+        priceUSD: 52,
+        city: 'تعز',
+        sellerId: 's-4',
+        seller: 'تموينات الخير والجملة',
+        phone: '967772223344',
+        description: 'أرز بسمتي فاخر، نكهة ممتازة وجودة مضمونة، متاح بالقطعة للمنازل وبالكميات للبقالات والمطاعم.',
+        image: '',
+        createdAt: 1735000400,
+      },
+      {
+        id: 'ygm-6',
+        title: 'طقم ثوب يمني فاخر مع جاكيت تفصيل حديث',
+        category: 'clothes',
+        condition: 'new',
+        priceUSD: 45,
+        city: 'الرياض',
+        sellerId: 's-3',
+        seller: 'أزياء اليمن والخليج',
+        phone: '966501112233',
+        description: 'قماش قطني ممتاز مع تفصيل عصري، متوفر بجميع المقاسات (M, L, XL, XXL) وألوان متعددة: كحلي، رمادي، سكري.',
+        image: '',
+        createdAt: 1735000300,
+      },
+      {
+        id: 'ygm-7',
+        title: 'قالب متجر إلكتروني احترافي + دورة برمجة عربية كاملة',
+        category: 'digital',
+        condition: 'new',
+        priceUSD: 29,
+        city: 'أونلاين',
+        sellerId: 's-1',
+        seller: 'متجر الأمانة للإلكترونيات',
+        phone: '967771234567',
+        description: 'حزمة تصميم كاملة RTL باللغة العربية + 12 ساعة فيديو تدريبي لبناء المتاجر الإلكترونية وتطبيقات الويب. تسليم فوري.',
+        image: '',
+        createdAt: 1735000200,
+      },
+      {
+        id: 'ygm-8',
+        title: 'لابتوب Dell XPS 15 — معالج i7 ورام 16 جيجا',
+        category: 'electronics',
+        condition: 'used',
+        priceUSD: 890,
+        city: 'صنعاء',
+        sellerId: 's-1',
+        seller: 'متجر الأمانة للإلكترونيات',
+        phone: '967771234567',
+        description: 'مستعمل استخدام خفيف لمدة 6 أشهر، شاشة OLED مذهلة، بطارية 94%، مع الشاحن الأصلي والحقيبة.',
+        image: '',
+        createdAt: 1735000100,
+      },
+    ];
+
+    const STORAGE_PREFIX = 'yemengulfmarket_';
+
+    // Persistent State (Default: Arabic + YER)
+    let state = {
+      lang: localStorage.getItem(STORAGE_PREFIX + 'lang') || 'ar',
+      currency: localStorage.getItem(STORAGE_PREFIX + 'currency') || 'YER',
+      sellers: JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'sellers')) || DEFAULT_SELLERS,
+      currentSellerId: localStorage.getItem(STORAGE_PREFIX + 'current_seller') || 's-1',
+      listings: JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'listings')) || DEFAULT_LISTINGS,
+      cart: JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'cart')) || [],
+      orders: JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'orders')) || [],
+      messages: JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'messages')) || [],
+      activeCategory: 'all',
+      activeCondition: 'all',
+      activeCity: 'all',
+      activeSort: 'newest',
+      searchQuery: '',
+      cartStep: 'cart',
+      lastOrders: [],
+      dashboardTab: 'listings',
+      uploadedImageData: '',
+      checkoutSelections: {}, // { [sellerId]: { method: 'jaib', receiptData: '' } }
+      activeMessageContext: null,
+    };
+
+    function getCurrentSeller() {
+      return state.sellers.find(s => s.id === state.currentSellerId) || state.sellers[0];
+    }
+
+    function getSellerById(id) {
+      return state.sellers.find(s => s.id === id) || state.sellers[0];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_PREFIX + 'lang', state.lang);
+        localStorage.setItem(STORAGE_PREFIX + 'currency', state.currency);
+        localStorage.setItem(STORAGE_PREFIX + 'sellers', JSON.stringify(state.sellers));
+        localStorage.setItem(STORAGE_PREFIX + 'current_seller', state.currentSellerId);
+        localStorage.setItem(STORAGE_PREFIX + 'listings', JSON.stringify(state.listings));
+        localStorage.setItem(STORAGE_PREFIX + 'cart', JSON.stringify(state.cart));
+        localStorage.setItem(STORAGE_PREFIX + 'orders', JSON.stringify(state.orders));
+        localStorage.setItem(STORAGE_PREFIX + 'messages', JSON.stringify(state.messages));
+      } catch (e) {
+        console.warn('localStorage limit:', e);
+        showToast(state.lang === 'ar' ? 'امتلأت الذاكرة المحلية — جرّب صورة أصغر' : 'Local storage full — try a smaller image');
+      }
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+    }
+
+    function formatPrice(usdAmount) {
+      const info = RATES[state.currency] || RATES.YER;
+      const val = usdAmount * info.rate;
+      const formatted = val >= 100
+        ? Math.round(val).toLocaleString('en-US')
+        : val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      const label = state.lang === 'ar' ? info.labelAr : info.labelEn;
+      return state.currency === 'USD' ? `$${formatted}` : `${formatted} ${label}`;
+    }
+
+    function getCategoryMeta(catId) {
+      return CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+    }
+
+    function getEnabledPayments(seller) {
+      const pm = (seller && seller.paymentMethods) || {};
+      return Object.keys(PAYMENT_META).filter(key => pm[key] && pm[key].enabled);
+    }
+
+    function renderPaymentBadges(seller, compact = false) {
+      const enabled = getEnabledPayments(seller);
+      if (enabled.length === 0) return '';
+      return enabled.map(key => {
+        const m = PAYMENT_META[key];
+        const lbl = state.lang === 'ar' ? m.labelAr : m.labelEn;
+        return `<span class="inline-flex items-center gap-1 border rounded-md font-bold ${m.badge} ${compact ? 'text-[10px] px-1.5 py-0.5' : 'text-[11px] px-2 py-1'}">
+          <i data-lucide="${m.icon}" class="${compact ? 'w-3 h-3' : 'w-3.5 h-3.5'}"></i>
+          <span>${compact ? lbl.split(' ')[0] : lbl}</span>
+        </span>`;
+      }).join('');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    // --- Language & Currency ---
+    function applyLanguage() {
+      const isAr = state.lang === 'ar';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('lang-label').textContent = isAr ? 'EN' : 'عربي';
+      document.getElementById('currency-select').value = state.currency;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[state.lang][key]) el.placeholder = I18N[state.lang][key];
+      });
+      updateCurrencyPill();
+      renderAll();
+    }
+
+    function updateCurrencyPill() {
+      const info = RATES[state.currency];
+      document.getElementById('active-currency-pill').textContent = state.lang === 'ar'
+        ? `العملة النشطة: ${info.labelAr} (${state.currency})`
+        : `Active Currency: ${state.currency}`;
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      saveState();
+      applyLanguage();
+    }
+
+    function setCurrency(curr) {
+      state.currency = curr;
+      saveState();
+      updateCurrencyPill();
+      renderAll();
+      if (!document.getElementById('cart-drawer').classList.contains('hidden')) renderCartDrawer();
+      if (!document.getElementById('dashboard-modal').classList.contains('hidden')) renderDashboard();
+    }
+
+    // --- Filters & Sorting ---
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      const sel = document.getElementById('header-category-select');
+      if (sel) sel.value = cat;
+      renderCategoryChips();
+      renderListings();
+    }
+    function setCondition(cond) { state.activeCondition = cond; renderListings(); }
+    function setCity(city) { state.activeCity = city; renderListings(); }
+    function setSort(sort) { state.activeSort = sort; renderListings(); }
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      document.getElementById('search-desktop').value = val;
+      document.getElementById('search-mobile').value = val;
+      renderListings();
+    }
+    function resetFilters() {
+      state.activeCategory = 'all';
+      state.activeCondition = 'all';
+      state.activeCity = 'all';
+      state.activeSort = 'newest';
+      state.searchQuery = '';
+      document.getElementById('search-desktop').value = '';
+      document.getElementById('search-mobile').value = '';
+      document.getElementById('header-category-select').value = 'all';
+      document.getElementById('filter-condition').value = 'all';
+      document.getElementById('filter-city').value = 'all';
+      document.getElementById('filter-sort').value = 'newest';
+      renderAll();
+    }
+    function resetAndGoHome() {
+      closeDashboardModal();
+      closeCart();
+      closeDetailModal();
+      closeSellModal();
+      closeAccountModal();
+      closeStorefrontModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getFilteredListings() {
+      const q = state.searchQuery;
+      let list = state.listings.filter(item => {
+        const matchCat = state.activeCategory === 'all' || item.category === state.activeCategory;
+        const matchCond = state.activeCondition === 'all' || item.condition === state.activeCondition;
+        const matchCity = state.activeCity === 'all' || item.city === state.activeCity;
+        const matchQ = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.seller.toLowerCase().includes(q) ||
+          item.city.toLowerCase().includes(q);
+        return matchCat && matchCond && matchCity && matchQ;
+      });
+      if (state.activeSort === 'price_asc') list.sort((a, b) => a.priceUSD - b.priceUSD);
+      else if (state.activeSort === 'price_desc') list.sort((a, b) => b.priceUSD - a.priceUSD);
+      else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      return list;
+    }
+
+    // --- Renderers ---
+    function renderCategoryChips() {
+      document.getElementById('category-chips').innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeCategory === cat.id;
+        return `
+          <button onclick="setCategory('${cat.id}')" class="shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition border ${
+            active
+              ? 'bg-navy text-white border-navy shadow-sm'
+              : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-500 hover:text-emerald-700'
+          }">
+            <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            <span>${t(cat.labelKey)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderListings() {
+      const items = getFilteredListings();
+      const grid = document.getElementById('listings-grid');
+      const empty = document.getElementById('empty-state');
+      document.getElementById('results-count').textContent = items.length;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = items.map(item => {
+        const catMeta = getCategoryMeta(item.category);
+        const sellerObj = getSellerById(item.sellerId);
+        const condBadge = item.condition === 'new'
+          ? `<span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${t('cond_new')}</span>`
+          : `<span class="bg-slate-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${t('cond_used')}</span>`;
+        const waMsg = encodeURIComponent(`مرحباً ${item.seller}، أرغب في الطلب/الاستفسار عن: ${item.title} — السعر: ${formatPrice(item.priceUSD)} (سوق اليمن والخليج)`);
+        const waUrl = `https://wa.me/${(item.phone || '967770000000').replace(/\D/g, '')}?text=${waMsg}`;
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col group">
+            <div onclick="openDetailModal('${item.id}')" class="relative h-40 bg-gradient-to-br ${catMeta.color} cursor-pointer overflow-hidden flex flex-col justify-between p-3">
+              ${item.image ? `<img src="${item.image}" alt="${item.title}" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover" />` : ''}
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="bg-black/45 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${t(catMeta.labelKey)}</span>
+                ${condBadge}
+              </div>
+              ${!item.image ? `<div class="self-end opacity-25 group-hover:scale-110 transition-transform"><i data-lucide="${catMeta.icon}" class="w-16 h-16 text-white"></i></div>` : ''}
+            </div>
+
+            <div class="p-3.5 flex-1 flex flex-col">
+              <h3 onclick="openDetailModal('${item.id}')" class="font-bold text-sm text-navy line-clamp-2 cursor-pointer hover:text-emerald-700 transition mb-2 min-h-[40px]">
+                ${item.title}
+              </h3>
+
+              <div class="text-lg font-black text-emerald-700 mb-2">${formatPrice(item.priceUSD)}</div>
+
+              <div class="flex items-center justify-between text-xs text-slate-500 mb-2 gap-2">
+                <span class="flex items-center gap-1 truncate">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0 text-slate-400"></i>
+                  ${item.city}
+                </span>
+                <button onclick="openStorefront('${item.sellerId}', '${item.seller.replace(/'/g, "\\'")}')" class="truncate font-bold text-slate-700 hover:text-emerald-700 underline-offset-2 hover:underline">
+                  ${item.seller}
+                </button>
+              </div>
+
+              <!-- Accepted Payment Badges -->
+              <div class="flex flex-wrap gap-1 mb-3">${renderPaymentBadges(sellerObj, true)}</div>
+
+              <div class="mt-auto space-y-2 pt-2 border-t border-slate-100">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button onclick="addToCart('${item.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold py-2 rounded-xl transition flex items-center justify-center gap-1">
+                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                    <span>${t('add_to_cart')}</span>
+                  </button>
+                  <button onclick="openDetailModal('${item.id}')" class="bg-slate-100 hover:bg-slate-200 text-navy text-[11px] font-bold py-2 rounded-xl transition flex items-center justify-center gap-1">
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                    <span>${t('view_details')}</span>
+                  </button>
+                </div>
+                <a href="${waUrl}" target="_blank" rel="noopener" class="w-full bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] text-[11px] font-bold py-1.5 rounded-xl transition flex items-center justify-center gap-1">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  <span>${t('order_whatsapp')}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function updateCartBadges() {
+      const count = state.cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('cart-badge').textContent = count;
+      document.getElementById('mob-cart-badge').textContent = count;
+    }
+
+    function updateAccountHeader() {
+      const seller = getCurrentSeller();
+      const el = document.getElementById('header-account-label');
+      if (el && seller) el.textContent = seller.storeName;
+    }
+
+    function renderAll() {
+      renderCategoryChips();
+      renderListings();
+      updateCartBadges();
+      updateAccountHeader();
+      lucide.createIcons();
+    }
+
+    // --- Image Compression Helper (Reusable for Listings & Payment Receipts) ---
+    function compressImageFile(file, maxDim, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImageFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (file) {
+        compressImageFile(file, 900, 0.72, (dataUrl) => {
+          state.uploadedImageData = dataUrl;
+          document.getElementById('image-preview').src = dataUrl;
+          document.getElementById('image-upload-placeholder').classList.add('hidden');
+          document.getElementById('image-preview-wrap').classList.remove('hidden');
+        });
+      }
+    }
+
+    function handleImageDrop(event) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('border-emerald-500', 'bg-emerald-50');
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        compressImageFile(file, 900, 0.72, (dataUrl) => {
+          state.uploadedImageData = dataUrl;
+          document.getElementById('image-preview').src = dataUrl;
+          document.getElementById('image-upload-placeholder').classList.add('hidden');
+          document.getElementById('image-preview-wrap').classList.remove('hidden');
+        });
+      }
+    }
+
+    function clearSelectedImage() {
+      state.uploadedImageData = '';
+      const fileInput = document.getElementById('sell-image-file');
+      if (fileInput) fileInput.value = '';
+      document.getElementById('image-preview').src = '';
+      document.getElementById('image-preview-wrap').classList.add('hidden');
+      document.getElementById('image-upload-placeholder').classList.remove('hidden');
+    }
+
+    // --- Item Detail Modal ---
+    function openDetailModal(id) {
+      const item = state.listings.find(l => l.id === id);
+      if (!item) return;
+      const catMeta = getCategoryMeta(item.category);
+      const sellerObj = getSellerById(item.sellerId);
+      const waMsg = encodeURIComponent(`مرحباً ${item.seller}، أرغب في طلب: "${item.title}" بسعر ${formatPrice(item.priceUSD)} عبر سوق اليمن والخليج (YemenGulfMarket.com).`);
+      const waUrl = `https://wa.me/${(item.phone || '967770000000').replace(/\D/g, '')}?text=${waMsg}`;
+
+      document.getElementById('detail-modal-content').innerHTML = `
+        <div class="relative h-52 sm:h-60 bg-gradient-to-br ${catMeta.color} p-4 flex flex-col justify-between rounded-t-2xl overflow-hidden">
+          ${item.image ? `<img src="${item.image}" alt="${item.title}" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover" />` : ''}
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="bg-black/45 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-lg">${t(catMeta.labelKey)}</span>
+            <button onclick="closeDetailModal()" class="bg-black/45 hover:bg-black/65 text-white p-1.5 rounded-full transition">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <div class="relative z-10 flex items-end justify-between text-white">
+            <span class="bg-black/45 backdrop-blur-md text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${item.city}
+            </span>
+            ${!item.image ? `<i data-lucide="${catMeta.icon}" class="w-16 h-16 opacity-30"></i>` : ''}
+          </div>
+        </div>
+        <div class="p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <h2 class="text-lg sm:text-xl font-black text-navy">${item.title}</h2>
+            <div class="text-2xl font-black text-emerald-700 shrink-0">${formatPrice(item.priceUSD)}</div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${item.description}</p>
+
+          <!-- Seller Card & Accepted Payments -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <button onclick="openStorefront('${item.sellerId}', '${item.seller.replace(/'/g, "\\'")}')" class="w-full flex items-center justify-between gap-3 text-start group">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center font-black text-lg">${item.seller.charAt(0)}</div>
+                <div>
+                  <div class="font-bold text-sm text-navy group-hover:text-emerald-700 flex items-center gap-1.5">
+                    <span>${item.seller}</span>
+                    <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">${state.lang === 'ar' ? 'زيارة المتجر' : 'Visit Store'}</span>
+                  </div>
+                  <div class="text-xs text-slate-500">⭐ ${sellerObj?.rating || '4.9'} • ${item.condition === 'new' ? t('cond_new') : t('cond_used')} • ${item.city}</div>
+                </div>
+              </div>
+              <div class="text-xs font-mono text-slate-600" dir="ltr">${item.phone}</div>
+            </button>
+            <div class="pt-2 border-t border-slate-200">
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">${state.lang === 'ar' ? 'طرق الدفع التي يقبلها البائع (0% عمولة):' : 'Seller Accepted Payment Methods (0% Fee):'}</div>
+              <div class="flex flex-wrap gap-1.5">${renderPaymentBadges(sellerObj, false)}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <button onclick="addToCart('${item.id}'); closeDetailModal();" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              <span>${t('add_to_cart')}</span>
+            </button>
+            <button onclick="openMessageModal('${item.id}')" class="bg-navy hover:bg-navy-light text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow">
+              <i data-lucide="messages-square" class="w-4 h-4 text-amber-400"></i>
+              <span>${t('btn_message_seller')}</span>
+            </button>
+            <a href="${waUrl}" target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>${t('order_whatsapp')}</span>
+            </a>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
+
+    // --- Post Listing Modal ---
+    function openSellModal() {
+      const seller = getCurrentSeller();
+      document.getElementById('sell-currency').value = state.currency;
+      if (seller) {
+        document.getElementById('sell-seller').value = seller.storeName;
+        document.getElementById('sell-phone').value = seller.phone;
+        document.getElementById('sell-city').value = seller.city;
+      }
+      document.getElementById('sell-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeSellModal() { document.getElementById('sell-modal').classList.add('hidden'); }
+
+    function submitNewListing(e) {
+      e.preventDefault();
+      const seller = getCurrentSeller();
+      const rawPrice = parseFloat(document.getElementById('sell-price').value) || 0;
+      const curr = document.getElementById('sell-currency').value;
+      const priceUSD = rawPrice / (RATES[curr]?.rate || 1);
+
+      const newItem = {
+        id: 'ygm-' + Date.now(),
+        title: document.getElementById('sell-title').value.trim(),
+        category: document.getElementById('sell-category').value,
+        condition: document.getElementById('sell-condition').value,
+        priceUSD,
+        city: document.getElementById('sell-city').value,
+        sellerId: seller ? seller.id : 's-1',
+        seller: document.getElementById('sell-seller').value.trim(),
+        phone: document.getElementById('sell-phone').value.trim(),
+        image: state.uploadedImageData || '',
+        description: document.getElementById('sell-desc').value.trim(),
+        createdAt: Math.floor(Date.now() / 1000),
+      };
+
+      state.listings.unshift(newItem);
+      saveState();
+      document.getElementById('sell-form').reset();
+      clearSelectedImage();
+      closeSellModal();
+      renderAll();
+      showToast(state.lang === 'ar' ? 'تم نشر إعلانك بنجاح في سوق اليمن والخليج!' : 'Listing published successfully!');
+    }
+
+    function deleteListing(id) {
+      state.listings = state.listings.filter(l => l.id !== id);
+      state.cart = state.cart.filter(c => c.id !== id);
+      saveState();
+      renderAll();
+      renderDashboard();
+      showToast(state.lang === 'ar' ? 'تم حذف الإعلان بنجاح' : 'Listing deleted');
+    }
+
+    // --- Smart Multi-Seller Cart & Checkout ---
+    function addToCart(id) {
+      const existing = state.cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      saveState();
+      updateCartBadges();
+      showToast(state.lang === 'ar' ? 'تمت إضافة المنتج إلى السلة' : 'Added to cart!');
+    }
+    function updateQty(id, delta) {
+      const entry = state.cart.find(c => c.id === id);
+      if (!entry) return;
+      entry.qty += delta;
+      if (entry.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
+      saveState();
+      updateCartBadges();
+      renderCartDrawer();
+    }
+    function removeFromCart(id) {
+      state.cart = state.cart.filter(c => c.id !== id);
+      saveState();
+      updateCartBadges();
+      renderCartDrawer();
+    }
+    function openCart() {
+      state.cartStep = 'cart';
+      document.getElementById('cart-drawer').classList.remove('hidden');
+      renderCartDrawer();
+    }
+    function closeCart() { document.getElementById('cart-drawer').classList.add('hidden'); }
+
+    function getCartGroupedBySeller() {
+      const groups = {};
+      state.cart.forEach(c => {
+        const item = state.listings.find(l => l.id === c.id);
+        if (!item) return;
+        const sid = item.sellerId || 's-1';
+        if (!groups[sid]) {
+          groups[sid] = {
+            seller: getSellerById(sid),
+            items: [],
+            subtotalUSD: 0,
+          };
+        }
+        groups[sid].items.push({ ...item, qty: c.qty });
+        groups[sid].subtotalUSD += item.priceUSD * c.qty;
+      });
+      return groups;
+    }
+
+    function setCheckoutPaymentMethod(sellerId, method) {
+      if (!state.checkoutSelections[sellerId]) state.checkoutSelections[sellerId] = { method, receiptData: '' };
+      else state.checkoutSelections[sellerId].method = method;
+      renderCartDrawer();
+    }
+
+    function handleReceiptUpload(event, sellerId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 700, 0.7, (dataUrl) => {
+        if (!state.checkoutSelections[sellerId]) state.checkoutSelections[sellerId] = { method: 'kuraimi', receiptData: '' };
+        state.checkoutSelections[sellerId].receiptData = dataUrl;
+        renderCartDrawer();
+        showToast(state.lang === 'ar' ? 'تم إرفاق صورة إيصال التحويل' : 'Receipt attached');
+      });
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cart-drawer-body');
+      const footer = document.getElementById('cart-drawer-footer');
+      const title = document.getElementById('cart-drawer-title');
+
+      if (state.cartStep === 'success' && state.lastOrders.length > 0) {
+        title.textContent = state.lang === 'ar' ? 'تم تسجيل طلبك بنجاح!' : 'Order Submitted!';
+        body.innerHTML = `
+          <div class="text-center py-6 px-2 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+            </div>
+            <div>
+              <h4 class="text-lg font-black text-navy">${state.lang === 'ar' ? 'تم إرسال طلبك مباشرة للبائع' : 'Order Sent Directly to Seller'}</h4>
+              <p class="text-xs text-slate-500 mt-1">${state.lang === 'ar' ? 'عمولة المنصة: 0% — قيد التأكيد مع البائع' : 'Platform Fee: 0% — Pending Seller Confirmation'}</p>
+            </div>
+            <div class="space-y-3 text-start">
+              ${state.lastOrders.map(o => {
+                const waText = encodeURIComponent(`مرحباً ${o.sellerName}، أؤكد طلبي رقم #${o.ref}\nالمبلغ: ${formatPrice(o.totalUSD)}\nطريقة الدفع: ${o.paymentLabel}\nالاسم: ${o.buyerName}\nالعنوان: ${o.address}`);
+                return `
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1.5">
+                    <div class="flex justify-between font-bold text-navy">
+                      <span>#${o.ref} — ${o.sellerName}</span>
+                      <span class="text-emerald-700">${formatPrice(o.totalUSD)}</span>
+                    </div>
+                    <div class="text-slate-600">${o.paymentLabel}</div>
+                    <div class="text-[11px] text-amber-700 font-bold">${o.status}</div>
+                    <a href="https://wa.me/${o.sellerPhone.replace(/\D/g, '')}?text=${waText}" target="_blank" rel="noopener" class="mt-2 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-2 rounded-lg flex items-center justify-center gap-1.5 transition">
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      <span>${state.lang === 'ar' ? 'تأكيد عبر واتساب البائع' : 'Confirm via Seller WhatsApp'}</span>
+                    </a>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        footer.innerHTML = `<button onclick="closeCart(); openDashboardModal('orders');" class="w-full bg-navy hover:bg-navy-light text-white font-bold py-3 rounded-xl text-sm transition">${state.lang === 'ar' ? 'عرض الطلبات في اللوحة' : 'View Orders in Dashboard'}</button>`;
+        lucide.createIcons();
+        return;
+      }
+
+      if (state.cart.length === 0) {
+        title.textContent = t('cart_title');
+        body.innerHTML = `
+          <div class="text-center py-16 text-slate-400">
+            <i data-lucide="shopping-cart" class="w-12 h-12 mx-auto mb-3 opacity-40"></i>
+            <p class="text-sm font-semibold">${t('cart_empty')}</p>
+          </div>
+        `;
+        footer.innerHTML = `<button onclick="closeCart()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-xl text-sm transition">${t('btn_back_market')}</button>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const groups = getCartGroupedBySeller();
+      const grandTotalUSD = Object.values(groups).reduce((sum, g) => sum + g.subtotalUSD, 0);
+
+      if (state.cartStep === 'checkout') {
+        title.textContent = t('checkout_title');
+        body.innerHTML = `
+          <form id="checkout-form" onsubmit="submitMultiSellerOrder(event)" class="space-y-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+              <div class="text-xs font-black text-navy">${state.lang === 'ar' ? 'بيانات المشتري والتوصيل' : 'Buyer & Delivery Info'}</div>
+              <input required id="co-name" type="text" placeholder="${t('lbl_cust_name')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input required id="co-phone" type="tel" dir="ltr" placeholder="${t('lbl_cust_phone')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <textarea required id="co-address" rows="2" placeholder="${t('lbl_cust_address')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+
+            ${Object.entries(groups).map(([sid, g]) => {
+              const enabled = getEnabledPayments(g.seller);
+              const fallbackMethod = enabled[0] || 'cod';
+              if (!state.checkoutSelections[sid]) state.checkoutSelections[sid] = { method: fallbackMethod, receiptData: '' };
+              const sel = state.checkoutSelections[sid];
+              const pmObj = g.seller.paymentMethods[sel.method] || { details: '' };
+              const needsReceipt = sel.method !== 'cod';
+
+              return `
+                <div class="border border-emerald-200 bg-white rounded-xl p-3 space-y-2.5 shadow-sm">
+                  <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                    <div class="font-bold text-xs text-navy flex items-center gap-1.5">
+                      <i data-lucide="store" class="w-4 h-4 text-emerald-600"></i>
+                      <span>${g.seller.storeName}</span>
+                    </div>
+                    <div class="text-xs font-black text-emerald-700">${formatPrice(g.subtotalUSD)}</div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold text-slate-500">${state.lang === 'ar' ? 'اختر طريقة الدفع المتاحة لهذا البائع:' : 'Select Seller Payment Method:'}</div>
+                    ${enabled.map(mKey => {
+                      const meta = PAYMENT_META[mKey];
+                      const active = sel.method === mKey;
+                      return `
+                        <label onclick="setCheckoutPaymentMethod('${sid}', '${mKey}')" class="flex items-center gap-2 p-2 rounded-lg border text-xs font-bold cursor-pointer transition ${active ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-slate-200 hover:bg-slate-50'}">
+                          <input type="radio" name="pay-${sid}" value="${mKey}" ${active ? 'checked' : ''} class="accent-emerald-600" />
+                          <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+                          <span>${state.lang === 'ar' ? meta.labelAr : meta.labelEn}</span>
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${pmObj.details ? `<div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-[11px] text-amber-900 font-semibold">${pmObj.details}</div>` : ''}
+                  ${needsReceipt ? `
+                    <div class="pt-1">
+                      <label class="block text-[11px] font-bold text-slate-600 mb-1">${state.lang === 'ar' ? 'إرفاق صورة إيصال التحويل (اختياري):' : 'Upload Transfer Receipt (Optional):'}</label>
+                      <input type="file" accept="image/*" onchange="handleReceiptUpload(event, '${sid}')" class="text-[11px] w-full file:me-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-100 file:text-emerald-800 file:font-bold" />
+                      ${sel.receiptData ? `<img src="${sel.receiptData}" class="mt-2 max-h-24 rounded-lg border border-slate-200" />` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </form>
+        `;
+        footer.innerHTML = `
+          <div class="flex justify-between items-center mb-1 text-xs text-emerald-700 font-bold">
+            <span>${state.lang === 'ar' ? 'عمولة المنصة (الوسيط)' : 'Platform Fee'}</span>
+            <span>0% (${formatPrice(0)})</span>
+          </div>
+          <div class="flex justify-between items-center mb-3 text-sm">
+            <span class="font-bold text-slate-600">${t('subtotal')}</span>
+            <span class="text-lg font-black text-emerald-700">${formatPrice(grandTotalUSD)}</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="state.cartStep='cart'; renderCartDrawer();" class="px-4 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs transition">${t('btn_cancel')}</button>
+            <button type="submit" form="checkout-form" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow transition">${t('btn_place_order')}</button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      title.textContent = t('cart_title');
+      body.innerHTML = Object.entries(groups).map(([sid, g]) => `
+        <div class="border border-slate-200 rounded-xl p-3 space-y-2.5 bg-white">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2 text-xs font-bold text-navy">
+            <span class="flex items-center gap-1.5"><i data-lucide="store" class="w-4 h-4 text-emerald-600"></i> ${g.seller.storeName}</span>
+            <span class="text-emerald-700">${formatPrice(g.subtotalUSD)}</span>
+          </div>
+          ${g.items.map(item => `
+            <div class="flex items-center gap-2.5">
+              <div class="flex-1 min-w-0">
+                <div class="font-bold text-xs text-navy truncate">${item.title}</div>
+                <div class="text-xs font-black text-emerald-700">${formatPrice(item.priceUSD)}</div>
+              </div>
+              <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-1 py-0.5">
+                <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center font-bold text-slate-600">-</button>
+                <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
+                <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center font-bold text-slate-600">+</button>
+              </div>
+              <button onclick="removeFromCart('${item.id}')" class="p-1 text-rose-500 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+
+      footer.innerHTML = `
+        <div class="flex justify-between items-center mb-3 text-sm">
+          <span class="font-bold text-slate-600">${t('subtotal')}</span>
+          <span class="text-lg font-black text-emerald-700">${formatPrice(grandTotalUSD)}</span>
+        </div>
+        <button onclick="state.cartStep='checkout'; renderCartDrawer();" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow transition">${t('btn_checkout')}</button>
+      `;
+      lucide.createIcons();
+    }
+
+    function submitMultiSellerOrder(e) {
+      e.preventDefault();
+      const buyerName = document.getElementById('co-name').value.trim();
+      const buyerPhone = document.getElementById('co-phone').value.trim();
+      const address = document.getElementById('co-address').value.trim();
+      const groups = getCartGroupedBySeller();
+      const created = [];
+
+      Object.entries(groups).forEach(([sid, g]) => {
+        const sel = state.checkoutSelections[sid] || { method: getEnabledPayments(g.seller)[0] || 'cod', receiptData: '' };
+        const meta = PAYMENT_META[sel.method] || PAYMENT_META.cod;
+        const order = {
+          ref: 'YGM-' + Math.floor(10000 + Math.random() * 90000),
+          sellerId: sid,
+          sellerName: g.seller.storeName,
+          sellerPhone: g.seller.phone,
+          buyerName,
+          buyerPhone,
+          address,
+          paymentKey: sel.method,
+          paymentLabel: state.lang === 'ar' ? meta.labelAr : meta.labelEn,
+          receiptData: sel.receiptData || '',
+          totalUSD: g.subtotalUSD,
+          platformFee: 0,
+          status: state.lang === 'ar' ? 'قيد التأكيد مع البائع' : 'Pending Seller Confirmation',
+          itemsCount: g.items.reduce((s, i) => s + i.qty, 0),
+          date: new Date().toLocaleDateString(state.lang === 'ar' ? 'ar-YE' : 'en-US'),
+        };
+        state.orders.unshift(order);
+        created.push(order);
+      });
+
+      state.lastOrders = created;
+      state.cart = [];
+      state.checkoutSelections = {};
+      state.cartStep = 'success';
+      saveState();
+      updateCartBadges();
+      renderCartDrawer();
+      showToast(state.lang === 'ar' ? 'تم تسجيل طلبك بنجاح (0% عمولة)!' : 'Order placed successfully (0% fee)!');
+    }
+
+    // --- Tabbed Seller Dashboard + Mediator Overview ---
+    function openDashboardModal(tab = 'listings') {
+      state.dashboardTab = tab;
+      document.getElementById('dashboard-modal').classList.remove('hidden');
+      renderDashboard();
+    }
+    function closeDashboardModal() { document.getElementById('dashboard-modal').classList.add('hidden'); }
+    function setDashboardTab(tab) { state.dashboardTab = tab; renderDashboard(); }
+
+    function renderDashboard() {
+      const seller = getCurrentSeller();
+      const tabs = [
+        { id: 'listings', icon: 'tag', label: t('tab_listings') },
+        { id: 'orders', icon: 'package-check', label: t('tab_orders') },
+        { id: 'payments', icon: 'wallet', label: t('tab_payments') },
+        { id: 'messages', icon: 'messages-square', label: t('tab_messages') },
+        { id: 'mediator', icon: 'shield', label: t('tab_mediator') },
+      ];
+      document.getElementById('dashboard-tabs').innerHTML = tabs.map(tb => {
+        const active = state.dashboardTab === tb.id;
+        return `
+          <button onclick="setDashboardTab('${tb.id}')" class="shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold border-b-2 transition ${active ? 'border-emerald-600 text-emerald-700 bg-white rounded-t-lg' : 'border-transparent text-slate-600 hover:text-navy'}">
+            <i data-lucide="${tb.icon}" class="w-4 h-4"></i>
+            <span>${tb.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const container = document.getElementById('dashboard-content');
+      const myListings = state.listings.filter(l => l.sellerId === seller.id);
+      const myOrders = state.orders.filter(o => o.sellerId === seller.id);
+      const myMessages = state.messages.filter(m => m.sellerId === seller.id);
+
+      if (state.dashboardTab === 'payments') {
+        const pm = seller.paymentMethods || {};
+        container.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-900 font-semibold">
+            ${state.lang === 'ar'
+              ? 'فعّل طرق الدفع التي ترغب في استقبال أموالك عبرها مباشرة من المشتري (عمولة المنصة 0%). ستظهر تلقائياً في صفحة متجرك وسلة الشراء.'
+              : 'Enable the payment rails you accept directly from buyers (0% platform fee). They appear automatically on your storefront and checkout.'}
+          </div>
+          <form onsubmit="saveSellerPayments(event)" class="space-y-3">
+            ${Object.keys(PAYMENT_META).map(key => {
+              const meta = PAYMENT_META[key];
+              const cfg = pm[key] || { enabled: false, details: '' };
+              return `
+                <div class="border border-slate-200 rounded-xl p-3.5 bg-white space-y-2">
+                  <label class="flex items-center justify-between gap-2 cursor-pointer">
+                    <span class="flex items-center gap-2 font-bold text-sm text-navy">
+                      <i data-lucide="${meta.icon}" class="w-4 h-4 text-emerald-600"></i>
+                      <span>${state.lang === 'ar' ? meta.labelAr : meta.labelEn}</span>
+                    </span>
+                    <input type="checkbox" id="pm-en-${key}" ${cfg.enabled ? 'checked' : ''} class="w-5 h-5 accent-emerald-600 cursor-pointer" />
+                  </label>
+                  <input type="text" id="pm-dt-${key}" value="${(cfg.details || '').replace(/"/g, '&quot;')}" placeholder="${state.lang === 'ar' ? 'رقم الحساب / المحفظة / تعليمات الدفع...' : 'Account / Wallet ID / Instructions...'}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+              `;
+            }).join('')}
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow transition">
+              ${state.lang === 'ar' ? 'حفظ إعدادات الدفع' : 'Save Payment Settings'}
+            </button>
+          </form>
+        `;
+      } else if (state.dashboardTab === 'orders') {
+        container.innerHTML = myOrders.length === 0
+          ? `<div class="text-center py-12 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">${state.lang === 'ar' ? 'لا توجد طلبات واردة لهذا المتجر بعد.' : 'No incoming orders yet.'}</div>`
+          : `<div class="space-y-3">${myOrders.map(o => `
+              <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs space-y-2 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-black text-navy text-sm">#${o.ref} — ${o.buyerName}</div>
+                  <div class="font-black text-emerald-700 text-sm">${formatPrice(o.totalUSD)}</div>
+                </div>
+                <div class="text-slate-600">📞 <span dir="ltr">${o.buyerPhone}</span> • 📍 ${o.address}</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="bg-blue-50 text-blue-800 px-2 py-0.5 rounded font-bold">${o.paymentLabel}</span>
+                  <span class="bg-amber-50 text-amber-800 px-2 py-0.5 rounded font-bold">${o.status}</span>
+                  <span class="bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded font-bold">0% Fee</span>
+                </div>
+                ${o.receiptData ? `<div class="pt-2"><div class="font-bold text-slate-500 mb-1">${state.lang === 'ar' ? 'صورة إيصال التحويل:' : 'Transfer Receipt:'}</div><img src="${o.receiptData}" class="max-h-40 rounded-lg border border-slate-200" /></div>` : ''}
+              </div>
+            `).join('')}</div>`;
+      } else if (state.dashboardTab === 'messages') {
+        container.innerHTML = myMessages.length === 0
+          ? `<div class="text-center py-12 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">${state.lang === 'ar' ? 'لا توجد رسائل واردة بعد.' : 'No incoming messages yet.'}</div>`
+          : `<div class="space-y-2">${myMessages.map(m => `
+              <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3 text-xs">
+                <div class="min-w-0">
+                  <div class="font-bold text-navy truncate">${m.itemTitle} — <span class="text-emerald-700">${m.senderName}</span></div>
+                  <div class="text-slate-600 mt-0.5 truncate">${m.text}</div>
+                </div>
+                <button onclick="openMessageModal('${m.itemId}')" class="bg-navy hover:bg-navy-light text-white font-bold px-3 py-1.5 rounded-lg shrink-0">${state.lang === 'ar' ? 'رد' : 'Reply'}</button>
+              </div>
+            `).join('')}</div>`;
+      } else if (state.dashboardTab === 'mediator') {
+        const totalGMV = state.orders.reduce((s, o) => s + o.totalUSD, 0);
+        container.innerHTML = `
+          <div class="bg-navy text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-base">${state.lang === 'ar' ? 'نظرة الوسيط (إشراف فقط — 0% عمولة)' : 'Mediator Overview (Read-Only — 0% Fee)'}</div>
+              <div class="text-xs text-slate-300">${state.lang === 'ar' ? 'إحصائيات شاملة لكافة البائعين والطلبات على YemenGulfMarket.com' : 'Cross-marketplace overview for YemenGulfMarket.com'}</div>
+            </div>
+            <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">0% Commission</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-navy">${state.sellers.length}</div>
+              <div class="text-[11px] font-bold text-slate-500">${state.lang === 'ar' ? 'إجمالي البائعين' : 'Total Sellers'}</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-emerald-700">${state.listings.length}</div>
+              <div class="text-[11px] font-bold text-emerald-700">${state.lang === 'ar' ? 'إجمالي الإعلانات' : 'Total Listings'}</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-amber-700">${state.orders.length}</div>
+              <div class="text-[11px] font-bold text-amber-700">${state.lang === 'ar' ? 'إجمالي الطلبات' : 'Total Orders'}</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
+              <div class="text-lg sm:text-xl font-black text-blue-700">${formatPrice(totalGMV)}</div>
+              <div class="text-[11px] font-bold text-blue-700">${state.lang === 'ar' ? 'قيمة الطلبات' : 'Orders Volume'}</div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-bold text-xs text-slate-600">${state.lang === 'ar' ? 'البائعون المسجلون وطرق الدفع المفعّلة:' : 'Registered Sellers & Enabled Payment Rails:'}</h4>
+            ${state.sellers.map(s => `
+              <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <div class="font-bold text-navy">${s.storeName} (${s.city})</div>
+                  <div class="text-slate-500">${s.ownerName} • <span dir="ltr">${s.phone}</span></div>
+                </div>
+                <div class="flex flex-wrap gap-1">${renderPaymentBadges(s, true)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        // Listings tab
+        container.innerHTML = `
+          <div class="bg-gradient-to-l from-navy to-slate-800 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-emerald-600 flex items-center justify-center font-black text-lg">${seller.storeName.charAt(0)}</div>
+              <div>
+                <div class="font-bold text-sm sm:text-base">${seller.storeName}</div>
+                <div class="text-[11px] text-slate-300">${seller.ownerName} • ${seller.city} • <span dir="ltr">${seller.phone}</span></div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="closeDashboardModal(); openSellModal();" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition">${t('nav_sell')}</button>
+              <button onclick="closeDashboardModal(); openAccountModal();" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition">${state.lang === 'ar' ? 'تبديل الحساب' : 'Switch Account'}</button>
+            </div>
+          </div>
+          ${myListings.length === 0
+            ? `<div class="text-center py-10 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">${state.lang === 'ar' ? 'لا توجد إعلانات لهذا الحساب بعد.' : 'No listings for this account yet.'}</div>`
+            : `<div class="space-y-2">${myListings.map(item => `
+                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    ${item.image ? `<img src="${item.image}" class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0" />` : ''}
+                    <div class="min-w-0">
+                      <div class="font-bold text-sm text-navy truncate">${item.title}</div>
+                      <div class="text-xs text-slate-500">${formatPrice(item.priceUSD)} • ${item.city}</div>
+                    </div>
+                  </div>
+                  <button onclick="deleteListing('${item.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-lg transition shrink-0">
+                    ${state.lang === 'ar' ? 'حذف' : 'Delete'}
+                  </button>
+                </div>
+              `).join('')}</div>`
+          }
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function saveSellerPayments(e) {
+      e.preventDefault();
+      const seller = getCurrentSeller();
+      if (!seller) return;
+      const updated = {};
+      Object.keys(PAYMENT_META).forEach(key => {
+        updated[key] = {
+          enabled: document.getElementById('pm-en-' + key).checked,
+          details: document.getElementById('pm-dt-' + key).value.trim(),
+        };
+      });
+      seller.paymentMethods = updated;
+      saveState();
+      renderAll();
+      showToast(state.lang === 'ar' ? 'تم حفظ طرق الدفع بنجاح!' : 'Payment methods saved!');
+    }
+
+    // --- Account Switcher / Register ---
+    function openAccountModal() {
+      document.getElementById('account-modal-content').innerHTML = `
+        <div>
+          <h4 class="text-xs font-bold text-slate-500 mb-2">${state.lang === 'ar' ? 'التبديل السريع بين الحسابات المسجلة:' : 'Switch Active Account:'}</h4>
+          <div class="space-y-2">
+            ${state.sellers.map(s => {
+              const active = s.id === state.currentSellerId;
+              return `
+                <button onclick="switchSeller('${s.id}')" class="w-full p-3 rounded-xl border text-start flex items-center justify-between gap-2 transition ${active ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 hover:bg-slate-50'}">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-full ${active ? 'bg-emerald-600 text-white' : 'bg-navy text-white'} flex items-center justify-center font-black text-sm shrink-0">${s.storeName.charAt(0)}</div>
+                    <div class="min-w-0">
+                      <div class="font-bold text-sm text-navy truncate">${s.storeName}</div>
+                      <div class="text-[11px] text-slate-500 truncate">${s.ownerName} • ${s.city} • <span dir="ltr">${s.phone}</span></div>
+                    </div>
+                  </div>
+                  ${active ? `<span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full shrink-0">${state.lang === 'ar' ? 'نشط' : 'Active'}</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        <div class="border-t border-slate-200 pt-4">
+          <h4 class="text-sm font-black text-navy mb-3 flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4 text-emerald-600"></i>
+            <span>${state.lang === 'ar' ? 'تسجيل حساب بائع / متجر جديد' : 'Register New Seller Account'}</span>
+          </h4>
+          <form onsubmit="registerSeller(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="reg-store" required type="text" placeholder="${state.lang === 'ar' ? 'اسم المتجر *' : 'Store Name *'}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="reg-owner" required type="text" placeholder="${state.lang === 'ar' ? 'الاسم الكامل *' : 'Full Name *'}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <select id="reg-city" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="صنعاء">صنعاء</option>
+                <option value="عدن">عدن</option>
+                <option value="تعز">تعز</option>
+                <option value="الحديدة">الحديدة</option>
+                <option value="إب">إب</option>
+                <option value="الرياض">الرياض</option>
+                <option value="جدة">جدة</option>
+                <option value="مكة">مكة</option>
+              </select>
+              <input id="reg-phone" required type="tel" dir="ltr" placeholder="${state.lang === 'ar' ? 'رقم واتساب (9677...)' : 'WhatsApp Number'}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm shadow transition">
+              ${state.lang === 'ar' ? 'إنشاء وتفعيل الحساب' : 'Create & Switch Account'}
+            </button>
+          </form>
+        </div>
+      `;
+      document.getElementById('account-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeAccountModal() { document.getElementById('account-modal').classList.add('hidden'); }
+    function switchSeller(sellerId) {
+      state.currentSellerId = sellerId;
+      saveState();
+      updateAccountHeader();
+      closeAccountModal();
+      showToast(state.lang === 'ar' ? `تم التبديل إلى: ${getCurrentSeller().storeName}` : `Switched to: ${getCurrentSeller().storeName}`);
+    }
+    function registerSeller(e) {
+      e.preventDefault();
+      const newSeller = {
+        id: 's-' + Date.now(),
+        role: 'seller',
+        storeName: document.getElementById('reg-store').value.trim(),
+        ownerName: document.getElementById('reg-owner').value.trim(),
+        city: document.getElementById('reg-city').value,
+        phone: document.getElementById('reg-phone').value.trim(),
+        rating: 5.0,
+        paymentMethods: {
+          jaib: { enabled: true, details: '' },
+          onecash: { enabled: false, details: '' },
+          kuraimi: { enabled: true, details: '' },
+          mada: { enabled: false, details: '' },
+          cod: { enabled: true, details: 'الدفع عند الاستلام متاح' },
+        },
+      };
+      state.sellers.unshift(newSeller);
+      state.currentSellerId = newSeller.id;
+      saveState();
+      updateAccountHeader();
+      closeAccountModal();
+      showToast(state.lang === 'ar' ? `تم إنشاء متجر ${newSeller.storeName} — يمكنك الآن ضبط طرق الدفع!` : `Store created: ${newSeller.storeName}`);
+    }
+
+    // --- Seller Storefront Profile ---
+    function openStorefront(sellerId, sellerName) {
+      closeDetailModal();
+      const seller = getSellerById(sellerId);
+      const storeItems = state.listings.filter(l => l.sellerId === seller.id || l.seller === sellerName);
+      const waUrl = `https://wa.me/${(seller.phone || '').replace(/\D/g, '')}`;
+
+      document.getElementById('storefront-content').innerHTML = `
+        <div class="bg-gradient-to-l from-navy via-slate-800 to-emerald-900 text-white p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-600 flex items-center justify-center font-black text-2xl shadow-lg">${seller.storeName.charAt(0)}</div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-black">${seller.storeName}</h2>
+                <div class="text-xs text-slate-300 mt-0.5">⭐ ${seller.rating || '4.9'} • ${seller.ownerName} • ${seller.city}</div>
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                  <span class="bg-white/10 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-amber-300">${storeItems.length} ${state.lang === 'ar' ? 'منتج متاح' : 'listings'}</span>
+                  <a href="${waUrl}" target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> ${state.lang === 'ar' ? 'تواصل واتساب' : 'WhatsApp'}
+                  </a>
+                </div>
+              </div>
+            </div>
+            <button onclick="closeStorefrontModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/15">
+            <div class="text-[11px] text-slate-300 mb-1.5 font-bold">${state.lang === 'ar' ? 'طرق الدفع المعتمدة لدى المتجر:' : 'Accepted Payment Methods:'}</div>
+            <div class="flex flex-wrap gap-1.5">${renderPaymentBadges(seller, false)}</div>
+          </div>
+        </div>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${storeItems.length === 0
+            ? `<div class="col-span-full text-center py-10 text-sm text-slate-500">${state.lang === 'ar' ? 'لا توجد منتجات لهذا المتجر حالياً.' : 'No listings found.'}</div>`
+            : storeItems.map(item => `
+                <div onclick="closeStorefrontModal(); openDetailModal('${item.id}')" class="bg-white border border-slate-200 rounded-xl p-3 cursor-pointer hover:border-emerald-500 hover:shadow transition flex flex-col">
+                  ${item.image ? `<img src="${item.image}" class="h-28 w-full object-cover rounded-lg mb-2" />` : ''}
+                  <div class="font-bold text-xs sm:text-sm text-navy line-clamp-2 mb-1">${item.title}</div>
+                  <div class="text-sm font-black text-emerald-700 mt-auto">${formatPrice(item.priceUSD)}</div>
+                </div>
+              `).join('')
+          }
+        </div>
+      `;
+      document.getElementById('storefront-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeStorefrontModal() { document.getElementById('storefront-modal').classList.add('hidden'); }
+
+    // --- In-App Messaging ---
+    function openMessageModal(itemId) {
+      const item = state.listings.find(l => l.id === itemId);
+      if (!item) return;
+      state.activeMessageContext = {
+        itemId: item.id,
+        itemTitle: item.title,
+        sellerId: item.sellerId || 's-1',
+        sellerName: item.seller,
+      };
+      document.getElementById('message-modal-title').textContent = `${item.seller} — ${item.title}`;
+      renderMessageThread();
+      document.getElementById('message-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeMessageModal() { document.getElementById('message-modal').classList.add('hidden'); }
+    function renderMessageThread() {
+      const ctx = state.activeMessageContext;
+      if (!ctx) return;
+      const thread = state.messages.filter(m => m.itemId === ctx.itemId);
+      const body = document.getElementById('message-thread-body');
+      if (thread.length === 0) {
+        body.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">${state.lang === 'ar' ? 'ابدأ المحادثة مع البائع حول هذا المنتج.' : 'Start a conversation with the seller.'}</div>`;
+        return;
+      }
+      body.innerHTML = thread.map(m => `
+        <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-xs shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-emerald-700">${m.senderName}</span>
+            <span class="text-[10px] text-slate-400">${m.time}</span>
+          </div>
+          <div class="text-slate-700">${m.text}</div>
+        </div>
+      `).join('');
+      body.scrollTop = body.scrollHeight;
+    }
+    function sendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('message-input');
+      const text = input.value.trim();
+      const ctx = state.activeMessageContext;
+      if (!text || !ctx) return;
+      const activeUser = getCurrentSeller();
+      state.messages.push({
+        id: 'm-' + Date.now(),
+        itemId: ctx.itemId,
+        itemTitle: ctx.itemTitle,
+        sellerId: ctx.sellerId,
+        senderName: activeUser ? activeUser.ownerName : (state.lang === 'ar' ? 'مشتري' : 'Buyer'),
+        text,
+        time: new Date().toLocaleTimeString(state.lang === 'ar' ? 'ar-YE' : 'en-US', { hour: '2-digit', minute: '2-digit' }),
+      });
+      saveState();
+      input.value = '';
+      renderMessageThread();
+      showToast(state.lang === 'ar' ? 'تم إرسال الرسالة للبائع' : 'Message sent');
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage();
+    });
+  </script>
+</body>
+</html>
